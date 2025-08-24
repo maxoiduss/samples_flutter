@@ -11,7 +11,7 @@ class ListViewPageViewModel
       model.setSelectedIndex(index ?? 0);
       saveResult(selectedIndex);
     }));
-    backGestureTapCommand = Command((_) => Future(() {
+    headerViewTapCommand = Command((_) => Future(() {
       model.resetSelectedIndex();
       model.fillRecordsIconData();
     }));
@@ -26,12 +26,12 @@ class ListViewPageViewModel
   int get totalCount => model.totalCount;
   int get selectedIndex => model.selectedIndex;
   
-  List<MapEntry<String, int>> get records => model.records;
+  List<Entity> get records => model.records;
 
   String get pageTitle => model.pageTitle;
 
   late final Command fillUsersIconDataCommand;
   late final Command resetSelectedIndexCommand;
   late final Command<int> setSelectedIndexCommand;
-  late final Command backGestureTapCommand;
+  late final Command headerViewTapCommand;
 }

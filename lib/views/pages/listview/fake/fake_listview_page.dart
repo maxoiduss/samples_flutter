@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import '/models/models.dart';
 import '../../../views.dart';
-export 'package:samples_flutter/views/pages/listview/fake/fake_listview_page.dart';
+export '/views/pages/listview/fake/fake_listview_page.dart';
 
 class FakeListViewPage extends PageBase {
   const FakeListViewPage({super.key, super.title});
@@ -16,11 +17,11 @@ class _FakeListViewPageState
   /// binding set for ListViewPage
   @override int get selectedIndex => vm.selectedIndex;
   @override String get title => vm.pageTitle;
-  @override List<MapEntry<String, int>> get records => vm.records;
+  @override List<Entity> get records => vm.records;
   @override String getCellTextBySelectedIndex() => vm.getCellTextBySelectedIndex();
   @override void resetSelectedIndex() => vm.resetSelectedIndexCommand.go();
   @override void setSelectedIndex(int index) => vm.setSelectedIndexCommand.go(index);
-  @override void backGestureTap() => vm.backGestureTapCommand.go();
+  @override void headerViewTap() => vm.headerViewTapCommand.go();
   ///
   @override Widget Function()? get content => () => _buildContent();
 
@@ -41,7 +42,7 @@ class _FakeListViewPageState
         children: [
         GestureDetector(key: Key("backGesture"),
           onTap: onPressed(() {
-            backGestureTap();
+            headerViewTap();
             scrolling.jumpTo(scrolling.position.maxScrollExtent);
           }), 
           child: Text(
@@ -69,7 +70,7 @@ class _FakeListViewPageState
         child: Row( key: uniqCellKey,
           verticalDirection: VerticalDirection.up,
           children: [
-          Text("$index - ${records[index].key}", style: TextStyle(fontSize: 18, color: Colors.black87, fontWeight: FontWeight.w400)),
+          Text("$index - ${records[index].name}", style: TextStyle(fontSize: 18, color: Colors.black87, fontWeight: FontWeight.w400)),
           TextButton.icon(onPressed: onPressed(resetSelectedIndex), label: Icon(Icons.airline_seat_flat))
           ]
         ),

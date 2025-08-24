@@ -1,4 +1,3 @@
-import 'dart:math';
 import '/models/models.dart';
 
 enum Glossary {
@@ -17,19 +16,13 @@ class ListViewPageModel extends Model {
 
   String pageTitle = '';
 
-  String _getRandomString(int len) {
-    const chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
-    return List.generate(len, (index) => chars[Random.secure().nextInt(chars.length)]).join();
-  }
-
-  late final List<MapEntry<String, int>> records = List.generate(totalCount, (i) => _getRandomString(5))
-    .map((str) => MapEntry(str, Random.secure().nextInt(100000)))
-    .toList();
+  late final List<Entity> records = List.generate(totalCount, (i) => Entity());
 
   void fillRecordsIconData() {
     for (var i = 0; i < records.length; ++i) {
-      records[i] = MapEntry(records[i].key, Random.secure().nextInt(100000));
+      records[i] = Entity();
     }
+    notifyListeners();
   }
   void resetSelectedIndex() => Model.set(this, -1,
     (m, v) => m.selectedIndex != v ? (m.selectedIndex = v) == v : false);
@@ -42,5 +35,8 @@ class ListViewPageModel extends Model {
     "${Glossary.checked.value}[$selectedIndex]: $this"
     :  Glossary.unchecked.value;
 
-  @override String toString() => "${records[selectedIndex].key} - ${records[selectedIndex].value}";
+  @override String toString()
+   => 0 <= selectedIndex && selectedIndex < records.length ?
+    "${records[selectedIndex].name} - ${records[selectedIndex].record.value}"
+  : "index out of range in $runtimeType";
 }
