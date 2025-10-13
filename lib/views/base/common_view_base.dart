@@ -15,7 +15,7 @@ mixin CommonViewBase<TViewModel extends ViewModelBase>
                                  .onManualDispose(CommonViewBase.disposeViewModel)
                                  .initData();
 
-  TViewModel get viewModel => resolveViewModel(viewModelToInit: createViewModel);
+  TViewModel get viewModel => resolveViewModel(viewModelBuilder: createViewModel);
   
   Widget get asWidget => (this as BindingsBase).asWidget;
  

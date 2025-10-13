@@ -47,3 +47,4 @@ pubspec.lock
 android/app/src/debug/
 android/build/app/intermediates/
 android/build/
+.vscode/settings.json

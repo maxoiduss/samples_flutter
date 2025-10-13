@@ -37,8 +37,8 @@ abstract mixin class HasViewModels {
     ViewModelProvider.rm<TViewModel>(_lastProvidedContext);
   }
 
-  TViewModel resolveViewModel<TViewModel extends ViewModelBase>({TViewModel Function()? viewModelToInit}) {
-    return ViewModelProvider.of<TViewModel>(_lastProvidedContext, viewModelToInit: viewModelToInit);
+  TViewModel resolveViewModel<TViewModel extends ViewModelBase>({TViewModel Function()? viewModelBuilder}) {
+    return ViewModelProvider.of<TViewModel>(_lastProvidedContext, viewModelToInit: viewModelBuilder);
   }
 }
 
